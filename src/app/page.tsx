@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LatticeVisual } from "@/components/sections/lattice-visual";
+import type { CSSProperties } from "react";
+import { TubeBackground } from "@/components/sections/tube-background";
 import {
   CapabilityCard,
   CtaBand,
   EngagementPath,
   FeatureGrid,
-  GridBackdrop,
   NumberedSteps,
   defaultCta,
 } from "@/components/sections/blocks";
-import { ButtonLink, Container, Section, SectionHeading, StatusBadge, TextLink } from "@/components/ui/primitives";
+import { Arrow, ButtonLink, Container, Section, SectionHeading, StatusBadge, TextLink } from "@/components/ui/primitives";
 import { capabilities, contactHref } from "@/content/capabilities";
 import { differentiators, lifecycle, technologyAreas } from "@/content/company";
 import { productFocusAreas, products, productStatusLabel } from "@/content/products";
@@ -24,43 +24,87 @@ const audienceStrip = ["Startups", "Small & medium businesses", "Mid-sized compa
 export default function HomePage() {
   return (
     <>
-      {/* 1 — Hero */}
-      <section className="relative overflow-hidden bg-navy">
-        <GridBackdrop />
-        <Container className="relative grid items-center gap-12 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-cyan">{site.tagline}</p>
-            <h1 className="mt-6 text-display font-semibold text-white">
-              Engineering Intelligence.
-              <br />
-              <span className="text-muted-dark">Automating the Future.</span>
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-dark">
-              Qulixlabs helps organizations unlock the power of AI through comprehensive AI auditing, intelligent workflow
-              automation, custom AI product development, enterprise modernization, and next-generation technology solutions.
+      {/* 1 — Hero: three-part single screen (header above, hero core, technical footer) over an interactive canvas */}
+      <section className="relative isolate flex min-h-[calc(100dvh-4.5rem)] flex-col overflow-hidden bg-navy">
+        <TubeBackground />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#080808_100%)]" />
+
+        <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-20 text-center sm:px-12">
+          <p className="eyebrow reveal-up text-gold" style={{ "--d": "0.15s" } as CSSProperties}>
+            {site.tagline}
+          </p>
+          <h1 className="reveal-up mt-8 text-display text-white" style={{ "--d": "0.3s" } as CSSProperties}>
+            Engineering Intelligence.
+            <br />
+            <span className="serif-italic font-extralight text-gold-soft">Automating the Future.</span>
+          </h1>
+          <p
+            className="serif-italic reveal-up mt-10 max-w-2xl text-xl leading-relaxed text-white/70 sm:text-2xl"
+            style={{ "--d": "0.45s" } as CSSProperties}
+          >
+            Qulixlabs helps organizations unlock the power of AI through comprehensive AI auditing, intelligent workflow
+            automation, custom AI product development, enterprise modernization, and next-generation technology solutions.
+          </p>
+          <div className="reveal-up mt-12 flex flex-col items-center gap-4 sm:flex-row" style={{ "--d": "0.6s" } as CSSProperties}>
+            <ButtonLink href="/services" variant="accent" arrow>
+              Explore Our Capabilities
+            </ButtonLink>
+            <Link href={contactHref()} className="group inline-flex items-center gap-4 px-2 py-2 text-[11px] font-semibold tracking-[0.2em] text-white uppercase hover:text-gold">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition-colors group-hover:border-gold/60">
+                <Arrow className="h-4 w-4" />
+              </span>
+              Discuss Your AI Project
+            </Link>
+          </div>
+        </div>
+
+        {/* Technical footer */}
+        <div
+          className="reveal-up relative flex flex-col gap-6 px-6 pb-8 sm:px-12 md:flex-row md:items-end md:justify-between"
+          style={{ "--d": "0.8s" } as CSSProperties}
+        >
+          <div>
+            <p className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] text-gold uppercase">
+              <span aria-hidden="true" className="h-px w-8 bg-gold" />
+              Sensory engine active
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/services" variant="accent" arrow>
-                Explore Our Capabilities
-              </ButtonLink>
-              <ButtonLink href={contactHref()} variant="ghost-dark">
-                Discuss Your AI Project
-              </ButtonLink>
-            </div>
+            <p className="mt-3 max-w-xs text-[10px] leading-relaxed tracking-[0.2em] text-white/40 uppercase">
+              Move your cursor to bend the light. Click to shift the palette.
+            </p>
           </div>
-          <div className="hidden lg:col-span-5 lg:block">
-            <LatticeVisual className="mx-auto w-full max-w-[460px]" />
-          </div>
-        </Container>
-        <Container className="relative border-t border-white/[0.08] py-6">
-          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-dark">
-            <span className="eyebrow text-white/70">Built for</span>
+          <ul className="flex items-center gap-12 text-[10px] font-semibold tracking-[0.25em] text-white/60 uppercase">
+            {[
+              { label: "Approach", href: "/approach" },
+              { label: "Products", href: "/products" },
+              { label: "Insights", href: "/insights" },
+            ].map((l) => (
+              <li key={l.href} className="flex items-center gap-12 first:before:hidden before:hidden md:before:block md:before:h-px md:before:w-12 md:before:bg-white/15">
+                <Link href={l.href} className="hover:text-gold">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/services" aria-label="All capabilities" className="text-gold hover:text-white">
+                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
+                  <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+                </svg>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div className="border-y border-white/5 bg-navy">
+        <Container className="py-6">
+          <p className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[10px] tracking-[0.2em] text-muted-dark uppercase">
+            <span className="eyebrow text-gold">Built for</span>
             {audienceStrip.map((a) => (
               <span key={a}>{a}</span>
             ))}
           </p>
         </Container>
-      </section>
+      </div>
 
       {/* 2 — What We Do */}
       <Section tone="light" aria-labelledby="what-we-do">
@@ -137,17 +181,17 @@ export default function HomePage() {
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p) => (
             <li key={p.slug} className="reveal">
-              <Link href={`/products/${p.slug}`} className="flex h-full flex-col rounded-2xl border border-line p-6 hover:border-cyan-ink/50">
+              <Link href={`/products/${p.slug}`} className="flex h-full flex-col rounded-none border border-line p-6 hover:border-cyan-ink/50">
                 <StatusBadge label={productStatusLabel[p.status]} tone={p.status === "available" ? "available" : "neutral"} />
-                <h3 className="mt-5 text-lg font-semibold">{p.name}</h3>
+                <h3 className="mt-5 text-lg font-normal">{p.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{p.summary}</p>
               </Link>
             </li>
           ))}
           {productFocusAreas.slice(0, 4).map((area) => (
-            <li key={area.title} className="reveal flex flex-col rounded-2xl border border-dashed border-navy/15 p-6">
+            <li key={area.title} className="reveal flex flex-col rounded-none border border-dashed border-white/15 p-6">
               <StatusBadge label="Exploring" />
-              <h3 className="mt-5 text-lg font-semibold">{area.title}</h3>
+              <h3 className="mt-5 text-lg font-normal">{area.title}</h3>
               <p className="mt-2 text-sm leading-relaxed">{area.body}</p>
             </li>
           ))}
@@ -162,11 +206,11 @@ export default function HomePage() {
           title="Built on Modern Intelligence."
           description="We choose technology to fit the problem, working across these areas without tying you to any one vendor."
         />
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-none border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {technologyAreas.map((t, i) => (
-            <li key={t.title} className="reveal bg-white p-6 sm:p-7">
+            <li key={t.title} className="reveal bg-navy p-6 sm:p-7">
               <span className="font-mono text-xs text-cyan-ink">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-5 text-base font-semibold">{t.title}</h3>
+              <h3 className="mt-5 text-base font-normal">{t.title}</h3>
               <p className="mt-2 text-sm leading-relaxed">{t.body}</p>
             </li>
           ))}

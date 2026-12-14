@@ -42,10 +42,10 @@ export default function IndustriesPage() {
         />
         <ul className="mt-14 grid gap-5 md:grid-cols-2">
           {sectors.map((s) => (
-            <li key={s.title} className="reveal flex flex-col rounded-2xl border border-line bg-white p-7 sm:p-8">
-              <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
+            <li key={s.title} className="reveal flex flex-col rounded-none border border-line bg-surface p-7 sm:p-8">
+              <h3 className="text-xl font-normal tracking-tight">{s.title}</h3>
               <p className="mt-3 leading-relaxed">{s.body}</p>
-              <ul className="mt-6 space-y-2 text-sm text-navy">
+              <ul className="mt-6 space-y-2 text-sm text-white">
                 {s.examples.map((e) => (
                   <li key={e} className="flex gap-3">
                     <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-ink" />

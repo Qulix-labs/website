@@ -1,57 +1,72 @@
 @import "tailwindcss";
 
 /*
- * Qulixlabs brand tokens.
- * Core palette from the brand spec; derived tones are tuned for WCAG AA contrast:
- *  - cyan (#06C7D9) is an accent and text colour on navy only (8.8:1)
- *  - cyan-ink (#0B7A86) is the accessible cyan for text on white / soft gray (≥4.6:1)
+ * Lumina design tokens: deep charcoal and metallic gold.
+ * Token names are kept from the previous palette so existing components inherit the new look:
+ *  - navy  = page charcoal (#080808)
+ *  - cyan / cyan-ink = metallic gold accent (#c5a059)
+ *  - white = text only; surfaces use `surface` (glass over charcoal)
+ * Secondary text is white at reduced opacity (≥4.7:1 on #080808).
  */
 @theme {
-  --color-navy: #0b1528;
-  --color-navy-800: #111d35;
-  --color-navy-700: #1a2742;
-  --color-navy-600: #26355a;
-  --color-cyan: #06c7d9;
-  --color-cyan-ink: #0b7a86;
-  --color-cyan-soft: #e6f9fb;
+  --color-navy: #080808;
+  --color-navy-800: #0f0f0f;
+  --color-navy-700: #171717;
+  --color-navy-600: #222222;
+  --color-cyan: #c5a059;
+  --color-cyan-ink: #c5a059;
+  --color-cyan-soft: rgba(197, 160, 89, 0.1);
+  --color-gold: #c5a059;
+  --color-gold-dark: #b8860b;
+  --color-gold-soft: #e8d0a3;
   --color-white: #ffffff;
-  --color-mist: #f4f6f9;
-  --color-slate: #334155;
-  --color-muted: #5b6b80;
-  --color-muted-dark: #a9b6c8;
-  --color-line: #e2e7ee;
-  --color-line-dark: #223150;
+  --color-surface: rgba(255, 255, 255, 0.02);
+  --color-mist: #0c0c0c;
+  --color-slate: rgba(255, 255, 255, 0.62);
+  --color-muted: rgba(255, 255, 255, 0.5);
+  --color-muted-dark: rgba(255, 255, 255, 0.6);
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-dark: rgba(255, 255, 255, 0.08);
 
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-crimson), ui-serif, Georgia, serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --text-display: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
-  --text-headline: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  --text-headline--line-height: 1.08;
-  --text-headline--letter-spacing: -0.03em;
+  --text-display: clamp(3rem, 1.2rem + 7.2vw, 8rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 300;
+  --text-headline: clamp(2.2rem, 1.4rem + 3.2vw, 4.25rem);
+  --text-headline--line-height: 1.05;
+  --text-headline--letter-spacing: -0.045em;
+  --text-headline--font-weight: 300;
 
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --tracking-ultra: 0.3em;
+
+  /* Every transition uses the Lumina curve. */
+  --ease-lumina: cubic-bezier(0.19, 1, 0.22, 1);
+  --default-transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  --default-transition-duration: 0.5s;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background: #080808;
   }
 
   body {
-    @apply bg-white font-sans text-slate antialiased;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-navy font-sans text-slate antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display text-navy;
+    @apply font-display text-white;
+    font-weight: 300;
     text-wrap: balance;
   }
 
@@ -60,29 +75,80 @@
   }
 
   ::selection {
-    background: var(--color-cyan);
-    color: var(--color-navy);
+    background: var(--color-gold);
+    color: #080808;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-gold);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Small monospace label used for section eyebrows and capability numbers */
+  /* Ultra-wide tracked label used for eyebrows and capability numbers */
   .eyebrow {
-    @apply font-mono text-xs font-medium tracking-[0.18em] uppercase;
+    @apply font-sans text-[0.68rem] font-semibold tracking-ultra uppercase;
+  }
+
+  /* Serif accent for sub-headings and emphasised phrases */
+  .serif-italic {
+    @apply font-serif font-light italic;
+    letter-spacing: -0.01em;
+  }
+
+  /* Sharp, metallic gold primary button */
+  .btn-gold {
+    background: linear-gradient(135deg, #c5a059 0%, #b8860b 100%);
+    color: #000;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      transform 0.5s var(--ease-lumina),
+      filter 0.5s var(--ease-lumina);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 40px rgba(197, 160, 89, 0.3));
+  }
+
+  .btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(197, 160, 89, 0.6);
+    color: var(--color-gold);
+  }
+
+  /* High-blur glass surface */
+  .glass {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 }
 
 /* Purposeful, restrained reveal on scroll. Disabled for reduced-motion users. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Time-based 1.2s reveal for above-the-fold elements; --d sets a stagger delay. */
+  .reveal-up {
+    animation: reveal-up 1.2s var(--ease-lumina) backwards;
+    animation-delay: var(--d, 0s);
+  }
+
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal-up linear both;
+      animation: reveal-up var(--ease-lumina) both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
@@ -91,7 +157,7 @@
   .lattice-path {
     stroke-dasharray: 600;
     stroke-dashoffset: 600;
-    animation: draw 2.4s var(--ease-out-quart) forwards;
+    animation: draw 2.4s var(--ease-lumina) forwards;
   }
 
   .lattice-pulse {
@@ -102,7 +168,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;

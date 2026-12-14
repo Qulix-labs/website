@@ -49,9 +49,9 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
 
   if (status.state === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-line bg-white p-8 sm:p-10">
+      <div role="status" className="rounded-none border border-line bg-surface p-8 sm:p-10">
         <p className="eyebrow text-cyan-ink">Message received</p>
-        <h2 className="mt-4 text-2xl font-semibold">Thank you. We&apos;ll be in touch.</h2>
+        <h2 className="mt-4 text-2xl font-normal">Thank you. We&apos;ll be in touch.</h2>
         <p className="mt-3 leading-relaxed">
           A member of the Qulixlabs team will review your note and reply to the email you provided.
         </p>
@@ -62,7 +62,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
   const submitting = status.state === "submitting";
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-line bg-white p-6 sm:p-10">
+    <form onSubmit={onSubmit} noValidate className="rounded-none border border-line bg-surface p-6 sm:p-10">
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Name" name="name" autoComplete="name" required error={errors.name} />
         <Field label="Work email" name="email" type="email" autoComplete="email" required error={errors.email} />
@@ -98,7 +98,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
         </SelectField>
 
         <div className="sm:col-span-2">
-          <label htmlFor="message" className="block text-sm font-medium text-navy">
+          <label htmlFor="message" className="block text-sm font-medium text-white">
             Tell us about your goals <span aria-hidden="true" className="text-cyan-ink">*</span>
           </label>
           <textarea
@@ -113,7 +113,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
             className={inputClass(!!errors.message)}
           />
           {errors.message ? (
-            <p id="message-error" className="mt-2 text-sm text-red-700">
+            <p id="message-error" className="mt-2 text-sm text-red-400">
               {errors.message}
             </p>
           ) : (
@@ -137,7 +137,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-navy px-7 font-medium text-white transition-colors hover:bg-navy-700 disabled:opacity-60"
+          className="btn-gold inline-flex min-h-12 items-center justify-center px-8 disabled:opacity-60"
         >
           {submitting ? "Sending…" : "Send message"}
         </button>
@@ -145,7 +145,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
 
       <div aria-live="polite" className="mt-4">
         {status.state === "error" && (
-          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+          <p role="alert" className="rounded-none bg-red-500/10 px-4 py-3 text-sm text-red-300">
             {status.message}
           </p>
         )}
@@ -155,7 +155,7 @@ export function ContactForm({ initialInterest }: { initialInterest?: Interest })
 }
 
 const inputClass = (invalid: boolean) =>
-  `mt-2 block w-full rounded-lg border bg-white px-4 py-3 text-navy outline-none transition-colors focus:border-cyan-ink focus:ring-2 focus:ring-cyan/30 ${
+  `mt-2 block w-full rounded-none border bg-surface px-4 py-3 text-white outline-none transition-colors focus:border-cyan-ink focus:ring-2 focus:ring-cyan/30 ${
     invalid ? "border-red-600" : "border-line"
   }`;
 
@@ -176,7 +176,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="block text-sm font-medium text-navy">
+      <label htmlFor={name} className="block text-sm font-medium text-white">
         {label} {required && <span aria-hidden="true" className="text-cyan-ink">*</span>}
       </label>
       <input
@@ -191,7 +191,7 @@ function Field({
         className={inputClass(!!error)}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-2 text-sm text-red-700">
+        <p id={`${name}-error`} className="mt-2 text-sm text-red-400">
           {error}
         </p>
       )}
@@ -216,7 +216,7 @@ function SelectField({
 }) {
   return (
     <div>
-      <label htmlFor={name} className="block text-sm font-medium text-navy">
+      <label htmlFor={name} className="block text-sm font-medium text-white">
         {label} {required && <span aria-hidden="true" className="text-cyan-ink">*</span>}
       </label>
       <select
@@ -231,7 +231,7 @@ function SelectField({
         {children}
       </select>
       {error && (
-        <p id={`${name}-error`} className="mt-2 text-sm text-red-700">
+        <p id={`${name}-error`} className="mt-2 text-sm text-red-400">
           {error}
         </p>
       )}

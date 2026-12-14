@@ -26,7 +26,7 @@ export function PageHero({
       <Container className="relative">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         {eyebrow && <p className="eyebrow mb-6 text-cyan">{eyebrow}</p>}
-        <h1 className="max-w-4xl text-display font-semibold text-white">{title}</h1>
+        <h1 className="max-w-4xl text-headline text-white">{title}</h1>
         {description && <div className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</div>}
         {children && <div className="mt-10">{children}</div>}
       </Container>
@@ -41,7 +41,7 @@ export function GridBackdrop() {
       className="pointer-events-none absolute inset-0 opacity-[0.5] [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_65%)]"
       style={{
         backgroundImage:
-          "linear-gradient(to right, rgba(169,182,200,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(169,182,200,0.08) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(197,160,89,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(197,160,89,0.06) 1px, transparent 1px)",
         backgroundSize: "56px 56px",
       }}
     />
@@ -79,27 +79,27 @@ export function CapabilityCard({ capability, tone = "light" }: { capability: Cap
   return (
     <Link
       href={capabilityHref(capability.slug)}
-      className={`group relative flex h-full flex-col rounded-2xl border p-7 transition-colors duration-300 sm:p-8 ${
+      className={`group relative flex h-full flex-col rounded-none border p-7 transition-colors duration-300 sm:p-8 ${
         dark
           ? "border-line-dark bg-navy-800 hover:border-cyan/60"
-          : "border-line bg-white hover:border-cyan-ink/50"
+          : "border-line bg-surface hover:border-cyan-ink/50"
       }`}
     >
       <div className="flex items-center justify-between">
         <span className={`font-mono text-sm ${dark ? "text-cyan" : "text-cyan-ink"}`}>{capability.number}</span>
         <span
           className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 group-hover:translate-x-0.5 ${
-            dark ? "border-line-dark text-white group-hover:border-cyan group-hover:text-cyan" : "border-line text-navy group-hover:border-cyan-ink group-hover:text-cyan-ink"
+            dark ? "border-line-dark text-white group-hover:border-cyan group-hover:text-cyan" : "border-line text-white group-hover:border-cyan-ink group-hover:text-cyan-ink"
           }`}
         >
           <Arrow />
         </span>
       </div>
-      <h3 className={`mt-10 text-xl font-semibold tracking-tight sm:text-2xl ${dark ? "text-white" : "text-navy"}`}>
+      <h3 className={`mt-10 text-xl font-normal tracking-tight sm:text-2xl ${dark ? "text-white" : "text-white"}`}>
         {capability.shortTitle}
       </h3>
       <p className={`mt-3 leading-relaxed ${dark ? "text-muted-dark" : "text-slate"}`}>{capability.benefit}</p>
-      <p className={`mt-auto pt-8 text-sm font-medium ${dark ? "text-white/80" : "text-navy/80"}`}>
+      <p className={`mt-auto pt-8 text-sm font-medium ${dark ? "text-white/80" : "text-white/80"}`}>
         <span className="sr-only">Learn about </span>
         {capability.valueProp}
       </p>
@@ -118,14 +118,14 @@ export function NumberedSteps({
   const lgCols = steps.length >= 6 ? "lg:grid-cols-6" : steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   return (
     <ol
-      className={`grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 ${lgCols} ${
+      className={`grid gap-px overflow-hidden rounded-none border sm:grid-cols-2 ${lgCols} ${
         dark ? "border-line-dark bg-line-dark" : "border-line bg-line"
       }`}
     >
       {steps.map((step, i) => (
-        <li key={step.title} className={`reveal flex flex-col p-6 sm:p-7 ${dark ? "bg-navy" : "bg-white"}`}>
+        <li key={step.title} className={`reveal flex flex-col p-6 sm:p-7 ${"bg-navy"}`}>
           <span className={`font-mono text-xs ${dark ? "text-cyan" : "text-cyan-ink"}`}>{String(i + 1).padStart(2, "0")}</span>
-          <h3 className={`mt-6 text-lg font-semibold ${dark ? "text-white" : "text-navy"}`}>{step.title}</h3>
+          <h3 className={`mt-6 text-lg font-normal ${dark ? "text-white" : "text-white"}`}>{step.title}</h3>
           <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-muted-dark" : "text-slate"}`}>{step.body}</p>
         </li>
       ))}
@@ -141,22 +141,22 @@ export function EngagementPath({ tone = "light" }: { tone?: "light" | "dark" }) 
         <li key={s.step} className="reveal relative">
           <Link
             href={capabilityHref(s.capability)}
-            className={`group flex h-full flex-col rounded-2xl border p-6 transition-colors ${
-              dark ? "border-line-dark bg-navy-800 hover:border-cyan/60" : "border-line bg-white hover:border-cyan-ink/50"
+            className={`group flex h-full flex-col rounded-none border p-6 transition-colors ${
+              dark ? "border-line-dark bg-navy-800 hover:border-cyan/60" : "border-line bg-surface hover:border-cyan-ink/50"
             } ${i === 0 ? (dark ? "ring-1 ring-cyan/40" : "ring-1 ring-cyan-ink/30") : ""}`}
           >
             <div className="flex items-center justify-between gap-3">
               <span className={`font-mono text-xs ${dark ? "text-cyan" : "text-cyan-ink"}`}>{s.step}</span>
               {i === 0 && <StatusBadge label="Start here" tone="available" />}
             </div>
-            <h3 className={`mt-6 text-lg font-semibold ${dark ? "text-white" : "text-navy"}`}>{s.title}</h3>
+            <h3 className={`mt-6 text-lg font-normal ${dark ? "text-white" : "text-white"}`}>{s.title}</h3>
             <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-muted-dark" : "text-slate"}`}>{s.body}</p>
           </Link>
           {i < engagementPath.length - 1 && (
             <span
               aria-hidden="true"
               className={`absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border md:flex ${
-                dark ? "border-line-dark bg-navy text-cyan" : "border-line bg-white text-cyan-ink"
+                dark ? "border-line-dark bg-navy text-cyan" : "border-line bg-surface text-cyan-ink"
               }`}
             >
               <Arrow className="h-3 w-3" />
@@ -185,7 +185,7 @@ export function CtaBand({
       <GridBackdrop />
       <Container className="relative">
         <div className="max-w-3xl">
-          <h2 className="text-headline font-semibold text-white">{title}</h2>
+          <h2 className="text-headline font-normal text-white">{title}</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-dark">{description}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={primary.href} variant="accent" arrow>
@@ -224,8 +224,8 @@ export function FeatureGrid({
   return (
     <ul className={`grid gap-x-10 gap-y-10 ${colClass}`}>
       {items.map((item) => (
-        <li key={item.title} className={`reveal border-t pt-6 ${dark ? "border-line-dark" : "border-navy/10"}`}>
-          <h3 className={`text-lg font-semibold ${dark ? "text-white" : "text-navy"}`}>{item.title}</h3>
+        <li key={item.title} className={`reveal border-t pt-6 ${dark ? "border-line-dark" : "border-white/10"}`}>
+          <h3 className={`text-lg font-normal ${dark ? "text-white" : "text-white"}`}>{item.title}</h3>
           <p className={`mt-2 leading-relaxed ${dark ? "text-muted-dark" : "text-slate"}`}>{item.body}</p>
         </li>
       ))}

@@ -117,10 +117,10 @@ export default async function CapabilityPage({ params }: PageProps<"/services/[s
       </Section>
 
       {c.note && (
-        <section className="bg-white pt-20 sm:pt-24">
+        <section className="bg-surface pt-20 sm:pt-24">
           <Container>
-            <aside className="rounded-2xl border border-line bg-mist p-7 sm:p-9" aria-labelledby="capability-note">
-              <h2 id="capability-note" className="text-lg font-semibold">
+            <aside className="rounded-none border border-line bg-mist p-7 sm:p-9" aria-labelledby="capability-note">
+              <h2 id="capability-note" className="text-lg font-normal">
                 {c.note.title}
               </h2>
               <p className="mt-3 max-w-3xl leading-relaxed">{c.note.body}</p>
@@ -155,12 +155,12 @@ export default async function CapabilityPage({ params }: PageProps<"/services/[s
 
 function ServiceGroupCard({ group }: { group: ServiceGroup }) {
   return (
-    <div className="reveal flex flex-col rounded-2xl border border-line bg-white p-7 sm:p-8">
-      <h3 className="text-xl font-semibold tracking-tight">{group.title}</h3>
+    <div className="reveal flex flex-col rounded-none border border-line bg-surface p-7 sm:p-8">
+      <h3 className="text-xl font-normal tracking-tight">{group.title}</h3>
       {group.description && <p className="mt-2 text-sm leading-relaxed">{group.description}</p>}
       <ul className="mt-6 divide-y divide-line border-t border-line">
         {group.items.map((item) => (
-          <li key={item.name} className="flex items-start justify-between gap-4 py-3.5 text-[0.95rem] text-navy">
+          <li key={item.name} className="flex items-start justify-between gap-4 py-3.5 text-[0.95rem] text-white">
             <span>{item.name}</span>
             {item.maturity && (
               <StatusBadge label={maturityLabel[item.maturity]} tone={item.maturity} />

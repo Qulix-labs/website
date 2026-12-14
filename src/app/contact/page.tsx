@@ -30,7 +30,7 @@ export default function ContactPage() {
       <section className="bg-mist py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-12">
           <aside className="lg:col-span-4">
-            <h2 className="text-xl font-semibold">Choose a starting point</h2>
+            <h2 className="text-xl font-normal">Choose a starting point</h2>
             <p className="mt-3 text-sm leading-relaxed">
               Not sure where to begin? Most engagements start with an AI assessment.
             </p>
@@ -40,7 +40,7 @@ export default function ContactPage() {
                   <Link
                     href={contactHref(c.slug)}
                     scroll={false}
-                    className="group flex items-baseline gap-3 rounded-lg px-3 py-2.5 text-sm text-navy hover:bg-white"
+                    className="group flex items-baseline gap-3 rounded-none px-3 py-2.5 text-sm text-white hover:bg-surface"
                   >
                     <span className="font-mono text-xs text-cyan-ink">{c.number}</span>
                     <span className="group-hover:text-cyan-ink">{c.cta.label}</span>
@@ -51,7 +51,7 @@ export default function ContactPage() {
             {site.contactEmail && (
               <p className="mt-10 text-sm">
                 Prefer email?{" "}
-                <a href={`mailto:${site.contactEmail}`} className="font-medium text-cyan-ink hover:text-navy">
+                <a href={`mailto:${site.contactEmail}`} className="font-medium text-cyan-ink hover:text-white">
                   {site.contactEmail}
                 </a>
               </p>

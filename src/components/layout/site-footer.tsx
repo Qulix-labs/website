@@ -20,7 +20,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 font-display text-xl font-semibold tracking-tight text-white">{site.tagline}</p>
+            <p className="mt-6 serif-italic text-2xl text-white">{site.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">{site.coreMessage.join(" ")}</p>
           </div>
           <nav aria-label="Services" className="md:col-span-4">

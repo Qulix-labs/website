@@ -8,9 +8,9 @@ export function Container({ className = "", children }: { className?: string; ch
 type Tone = "light" | "mist" | "dark";
 
 const toneClasses: Record<Tone, string> = {
-  light: "bg-white",
+  light: "bg-navy",
   mist: "bg-mist",
-  dark: "bg-navy text-muted-dark",
+  dark: "bg-navy-800 text-muted-dark",
 };
 
 export function Section({
@@ -46,12 +46,14 @@ export function SectionHeading({
   const dark = tone === "dark";
   return (
     <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className={`eyebrow mb-5 ${dark ? "text-cyan" : "text-cyan-ink"}`}>{eyebrow}</p>}
-      <As id={id} className={`text-headline font-semibold ${dark ? "text-white" : "text-navy"}`}>
+      {eyebrow && <p className="eyebrow mb-5 text-gold">{eyebrow}</p>}
+      <As id={id} className="text-headline text-white">
         {title}
       </As>
       {description && (
-        <p className={`mt-6 text-lg leading-relaxed ${dark ? "text-muted-dark" : "text-slate"}`}>{description}</p>
+        <p className={`serif-italic mt-6 text-xl leading-relaxed sm:text-2xl ${dark ? "text-muted-dark" : "text-slate"}`}>
+          {description}
+        </p>
       )}
     </div>
   );
@@ -60,10 +62,10 @@ export function SectionHeading({
 type ButtonVariant = "primary" | "secondary" | "accent" | "ghost-dark";
 
 const buttonClasses: Record<ButtonVariant, string> = {
-  primary: "bg-navy text-white hover:bg-navy-700",
-  secondary: "border border-navy/15 text-navy hover:border-navy/40 bg-white",
-  accent: "bg-cyan text-navy hover:bg-white",
-  "ghost-dark": "border border-white/20 text-white hover:border-white/60",
+  primary: "btn-gold",
+  secondary: "btn-ghost",
+  accent: "btn-gold",
+  "ghost-dark": "btn-ghost",
 };
 
 export function ButtonLink({
@@ -82,10 +84,10 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-medium transition-colors duration-200 ${buttonClasses[variant]} ${className}`}
+      className={`group inline-flex min-h-12 items-center justify-center gap-3 px-8 ${buttonClasses[variant]} ${className}`}
     >
       {children}
-      {arrow && <Arrow className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+      {arrow && <Arrow className="transition-transform duration-500 group-hover:translate-x-0.5" />}
     </Link>
   );
 }
@@ -98,31 +100,29 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-export function TextLink({ href, children, tone = "light" }: { href: string; children: ReactNode; tone?: "light" | "dark" }) {
+export function TextLink({ href, children }: { href: string; children: ReactNode; tone?: "light" | "dark" }) {
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-1.5 text-sm font-medium ${
-        tone === "dark" ? "text-cyan hover:text-white" : "text-cyan-ink hover:text-navy"
-      }`}
+      className="group inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.2em] text-gold uppercase hover:text-white"
     >
       {children}
-      <Arrow className="transition-transform duration-200 group-hover:translate-x-0.5" />
+      <Arrow className="transition-transform duration-500 group-hover:translate-x-0.5" />
     </Link>
   );
 }
 
 const badgeTone = {
-  available: "bg-cyan-soft text-cyan-ink ring-cyan-ink/20",
-  experimental: "bg-amber-50 text-amber-800 ring-amber-800/20",
-  research: "bg-violet-50 text-violet-800 ring-violet-800/20",
-  neutral: "bg-mist text-slate ring-navy/10",
+  available: "bg-gold/10 text-gold ring-gold/30",
+  experimental: "bg-gold-soft/10 text-gold-soft ring-gold-soft/25",
+  research: "bg-white/5 text-white/70 ring-white/15",
+  neutral: "bg-white/[0.03] text-muted-dark ring-white/10",
 } as const;
 
 export function StatusBadge({ label, tone = "neutral" }: { label: string; tone?: keyof typeof badgeTone }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center self-start rounded-full px-2.5 py-0.5 font-mono text-[0.68rem] font-medium tracking-wider uppercase ring-1 ring-inset ${badgeTone[tone]}`}
+      className={`inline-flex shrink-0 items-center self-start px-2.5 py-0.5 font-sans text-[0.6rem] font-semibold tracking-[0.2em] uppercase ring-1 ring-inset ${badgeTone[tone]}`}
     >
       {label}
     </span>
