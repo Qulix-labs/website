@@ -34,13 +34,13 @@ const SITE = {
   ],
 };
 
-const CAP_NAME = { "ai-auditing": "AI Auditing", "ai-workflow-automation": "AI Workflows", "ai-product-development": "AI Products", "enterprise-ai": "Enterprise AI", "emerging-technologies": "Emerging Tech", "ai-strategy": "AI Strategy" };
+const CAP_NAME = { "ai-auditing": "AI Auditing", "ai-workflow-automation": "AI Workflows", "ai-product-development": "AI Products", "enterprise-ai": "Enterprise AI", "emerging-technologies": "Emerging Tech", "ai-strategy": "AI Strategy", "voice-agents": "Voice Agents", "ai-governance": "AI Governance" };
 
 const COLLECTIONS = [
   {
     id: "services",
     title: "Our Capabilities",
-    sub: "Six connected capabilities across the full AI lifecycle.",
+    sub: "Eight connected capabilities across the full AI lifecycle.",
     cards: [
       { title: "AI Auditing", tag: "01", vis: "audit", kicker: "Readiness & assessment",
         line: "Find out where AI will create value, and where it won't, before you commit budget.",
@@ -66,6 +66,14 @@ const COLLECTIONS = [
         line: "Connect AI investment to business priorities, then keep systems performing and cost-efficient over time.",
         copy: ["We support organizations through the whole AI adoption journey: setting direction, choosing technology, preparing teams and governance, and continuously improving what's in production.", "From AI strategy to measurable business outcomes."],
         lists: [{ h: "What it covers", items: ["Strategy & planning", "Advisory", "Enablement & optimization"] }, { h: "What you get", items: ["Aligned priorities", "Better technology decisions", "Sustained performance"] }] },
+      { title: "Voice Agents", tag: "07", vis: "voice", kicker: "Conversational AI",
+        line: "Natural, real-time voice agents that answer calls, resolve requests and hand off to people when it matters.",
+        copy: ["We design and deploy voice agents for inbound and outbound calls, appointment booking, customer support and internal help desks. They connect to your telephony, CRM and knowledge base, follow your scripts and policies, and escalate to a person with full context when needed.", "Conversations that scale, without losing the human touch."],
+        lists: [{ h: "What it covers", items: ["Inbound & outbound calling", "Telephony & CRM integration", "Escalation & call analytics"] }, { h: "What you get", items: ["Faster response times", "Round-the-clock availability", "Consistent, compliant conversations"] }] },
+      { title: "AI Governance", tag: "08", vis: "governance", kicker: "Risk & compliance",
+        line: "Put policies, controls and oversight around AI so it stays safe, compliant and accountable as it scales.",
+        copy: ["We help you set up the frameworks, controls and monitoring that responsible AI needs: usage policies, model risk assessment, data protection, audit trails and human oversight. We align them with the regulations and standards that apply to you, such as the EU AI Act, ISO/IEC 42001 and the NIST AI Risk Management Framework.", "Responsible AI, built into how you operate."],
+        lists: [{ h: "What it covers", items: ["Policies & accountability", "Risk & compliance assessment", "Monitoring & audit trails"] }, { h: "What you get", items: ["Confidence to scale AI", "Regulatory readiness", "Clear ownership & oversight"] }] },
     ],
   },
   {
@@ -289,6 +297,29 @@ const V = {
       for (let k = 0; k < 5; k++) { const t = (k + 1) / 6; s += `<circle cx="${(cx - w + 2 * w * t).toFixed(1)}" cy="${y}" r="1.6" fill="rgba(${GOLD},${0.4 + r() * 0.5})"/>`; }
     }
     s += `<path class="fl" d="M200 156V40" stroke="#F3EFE6" stroke-width="1.2" stroke-dasharray="3 8" fill="none"/><path d="M194 48L200 38L206 48" stroke="#F3EFE6" stroke-width="1.2" fill="none"/>`;
+    return s;
+  },
+  voice(r) {
+    let s = ""; const n = 41, w = 6, gap = 2.6, ox = 200 - (n * (w + gap)) / 2, cy = 125;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1), env = Math.sin(t * Math.PI), h = 8 + env * (28 + 62 * Math.abs(Math.sin(i * 0.55 + r() * 0.9)) * (0.5 + r() * 0.5));
+      const hot = Math.abs(i - 20) < 4;
+      s += `<rect x="${(ox + i * (w + gap)).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w}" height="${h.toFixed(1)}" rx="3" fill="rgba(${hot ? "243,239,230" : GOLD},${(hot ? 0.85 : 0.25 + env * 0.55).toFixed(2)})"/>`;
+    }
+    s += `<path d="M24 ${cy}H376" ${g(GOLD, 0.18, 0.8)}/><path class="fl" d="M24 ${cy}H376" stroke="rgba(${SIGNAL},0.9)" stroke-width="1.2" stroke-dasharray="3 9" fill="none"/>`;
+    return s;
+  },
+  governance(r) {
+    let s = ""; const cx = 200, cy = 122;
+    const shield = (k) => `M${cx} ${cy - k * 1.1}C${cx + k * 0.55} ${cy - k * 0.85} ${cx + k * 0.85} ${cy - k * 0.9} ${cx + k * 0.95} ${cy - k * 0.82}C${cx + k * 0.95} ${cy + k * 0.1} ${cx + k * 0.6} ${cy + k * 0.7} ${cx} ${cy + k * 1.05}C${cx - k * 0.6} ${cy + k * 0.7} ${cx - k * 0.95} ${cy + k * 0.1} ${cx - k * 0.95} ${cy - k * 0.82}C${cx - k * 0.85} ${cy - k * 0.9} ${cx - k * 0.55} ${cy - k * 0.85} ${cx} ${cy - k * 1.1}Z`;
+    for (let k = 5; k >= 1; k--) s += `<path d="${shield(k * 19)}" fill="${k === 1 ? "#0a0a0a" : "none"}" ${g(GOLD, 0.15 + (5 - k) * 0.16, k === 1 ? 1.4 : 0.9)}/>`;
+    s += `<path d="M${cx - 9} ${cy}L${cx - 2} ${cy + 7}L${cx + 11} ${cy - 8}" stroke="#F3EFE6" stroke-width="2" fill="none"/>`;
+    const nodes = [[54, 60], [346, 60], [54, 190], [346, 190], [40, 125], [360, 125]];
+    nodes.forEach(([x, y], i) => {
+      const bx = x < cx ? cx - 70 : cx + 70, by = cy + (y - cy) * 0.35;
+      s += `<path d="M${x} ${y}L${bx} ${by.toFixed(1)}" ${g(GOLD, 0.35, 0.8)}/><path class="fl" d="M${x} ${y}L${bx} ${by.toFixed(1)}" stroke="rgba(${SIGNAL},0.85)" stroke-width="1.2" stroke-dasharray="3 9" fill="none"/>`;
+      s += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" fill="#0a0a0a" ${g(GOLD, 0.85, 1)}/><rect x="${x - 3}" y="${y - 3}" width="6" height="6" fill="rgba(${r() < 0.2 ? "243,239,230" : GOLD},0.9)"/>`;
+    });
     return s;
   },
   audit(r) {

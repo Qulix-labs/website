@@ -56,6 +56,7 @@ export default function ContactPage() {
                 </a>
               </p>
             )}
+            <p className="mt-3 text-sm text-muted">{site.location}</p>
           </aside>
           <div className="lg:col-span-8">
             <Suspense fallback={<ContactForm />}>

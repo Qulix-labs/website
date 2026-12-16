@@ -285,10 +285,6 @@ em { font-style: italic; color: var(--gold-soft); }
 .hero-spark .sp { transform-origin: 44px 46px; animation: sparkorbit 8s linear infinite; }
 .hero-spark .star { filter: drop-shadow(0 0 5px #6FE3D2); transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
 .hero-spark .pulse { stroke: var(--signal-soft); stroke-width: 2.4; stroke-dasharray: 0.16 1.4; stroke-dashoffset: 0.16; filter: drop-shadow(0 0 5px #6FE3D2); }
-.first-run .hero-spark .sp { animation: sparklap 3.4s cubic-bezier(0.25, 0.4, 0.35, 1) both, sparkorbit45 8s linear 3.4s infinite; }
-.first-run .hero-spark .pa { animation: pulserun 0.7s linear 3.4s both; }
-.first-run .hero-spark .pb { animation: pulserun 0.39s linear 3.71s both; }
-.first-run .hero-spark .end { animation: endflash 1.9s ease-out 4.1s both; }
 @keyframes sparkorbit { to { transform: rotate(360deg); } }
 @keyframes sparkorbit45 { from { transform: rotate(45deg); } to { transform: rotate(405deg); } }
 @keyframes sparklap { from { transform: rotate(-90deg); opacity: 0; } 8% { opacity: 1; } to { transform: rotate(405deg); opacity: 1; } }
@@ -301,3 +297,24 @@ em { font-style: italic; color: var(--gold-soft); }
 .fl { stroke: var(--signal) !important; }
 .steps::after { background: var(--signal-soft); box-shadow: 0 0 14px 2px rgba(111, 227, 210, 0.7), -26px 0 18px -4px rgba(111, 227, 210, 0.4); }
 @media (max-width: 760px) { .steps::after { box-shadow: 0 0 14px 2px rgba(111, 227, 210, 0.7), 0 -26px 18px -4px rgba(111, 227, 210, 0.4); } }
+
+/* ───────── Spark into the X ─────────
+ * One 10s cycle, every visit: the spark laps the Q (0–55%), leaves the ring where it meets the X,
+ * runs to the crossing (55–60%), splits four ways along the arms (60–66%) and the two right-hand ends glow (66–85%),
+ * then a fresh spark fades back in on the ring. */
+.hero-spark .sp { animation: xsp 10s linear infinite; }
+.hero-spark .end { animation: xend 10s linear infinite; }
+.hero-spark .xfx { pointer-events: none; }
+.hero-spark .xline { fill: none; stroke: var(--signal-soft, #C9FFF6); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; filter: drop-shadow(0 0 4px #6FE3D2); }
+.hero-spark .xl0 { animation: xinline 10s linear infinite; }
+.hero-spark .xl { animation: xarmline 10s linear infinite; }
+.hero-spark .xhead { fill: #E8FFFB; opacity: 0; filter: drop-shadow(0 0 4px #6FE3D2) drop-shadow(0 0 9px rgba(111, 227, 210, 0.85)); }
+.hero-spark .xh0 { animation: xinhead 10s linear infinite; }
+.hero-spark .xh { animation: xarmhead 10s linear infinite; }
+@keyframes xsp { 0% { transform: rotate(45deg); opacity: 1; } 55% { transform: rotate(405deg); opacity: 1; } 56% { transform: rotate(405deg); opacity: 0; } 84% { transform: rotate(405deg); opacity: 0; } 95%, 100% { transform: rotate(405deg); opacity: 1; } }
+@keyframes xinline { 0%, 55% { stroke-dashoffset: 1; opacity: 0; } 55.2% { opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 72%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xinhead { 0%, 55% { transform: translate(65.2px, 67.2px); opacity: 0; } 55.5% { opacity: 1; } 60% { transform: translate(80px, 82px) scale(1); opacity: 1; } 61%, 100% { transform: translate(80px, 82px) scale(1.8); opacity: 0; } }
+@keyframes xarmline { 0%, 60% { stroke-dashoffset: 1; opacity: 0; } 60.2% { opacity: 1; } 66% { stroke-dashoffset: 0; opacity: 1; } 78%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xarmhead { 0%, 60% { transform: translate(80px, 82px) scale(1); opacity: 0; } 60.5% { opacity: 1; } 66% { transform: translate(var(--ex), var(--ey)) scale(1); opacity: 1; } 67%, 100% { transform: translate(var(--ex), var(--ey)) scale(2.2); opacity: 0; } }
+@keyframes xend { 0%, 66% { opacity: 0.6; transform: scale(1) rotate(0deg); filter: none; } 69% { opacity: 1; transform: scale(2.2) rotate(45deg); filter: drop-shadow(0 0 7px #9AF3E4) drop-shadow(0 0 14px rgba(111, 227, 210, 0.8)); } 85%, 100% { opacity: 0.6; transform: scale(1) rotate(90deg); filter: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-spark .xfx { display: none; } }

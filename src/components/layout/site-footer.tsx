@@ -52,11 +52,14 @@ export function SiteFooter() {
           <p>
             © <CopyrightYear /> {site.legalName}. All rights reserved.
           </p>
-          {site.contactEmail && (
-            <a href={`mailto:${site.contactEmail}`} className="hover:text-white">
-              {site.contactEmail}
-            </a>
-          )}
+          <p className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <span>{site.location}</span>
+            {site.contactEmail && (
+              <a href={`mailto:${site.contactEmail}`} className="hover:text-white">
+                {site.contactEmail}
+              </a>
+            )}
+          </p>
         </div>
       </Container>
     </footer>
