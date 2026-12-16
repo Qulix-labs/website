@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Analytics } from "@/components/layout/analytics";
 import { Intro } from "@/components/layout/intro";
+import { ConciergeMount } from "@/components/chat";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import { isProductionSite } from "@/lib/deployment";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <ConciergeMount />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Analytics />
       </body>
