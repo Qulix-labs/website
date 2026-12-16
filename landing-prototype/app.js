@@ -10,9 +10,8 @@ const SITE = {
   name: "Qulixlabs",
   tagline: "Beyond Intelligence. Into Autonomy.",
   contact: [
-    { label: "Email", value: "hello@your-domain.example", href: "mailto:hello@your-domain.example" },
-    { label: "Location", value: "[City, Country]" },
-    { label: "Follow", value: "[Social handle or link]" },
+    { label: "Email", value: "arun@qulixlabs.com", href: "mailto:arun@qulixlabs.com" },
+    { label: "Location", value: "Sacramento, United States" },
   ],
   about: {
     lead: "To empower businesses, startups, and organizations of every size to harness artificial intelligence through intelligent automation, AI auditing, custom product engineering, enterprise modernization, and access to emerging technologies.",
