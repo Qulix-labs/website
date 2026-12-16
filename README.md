@@ -52,5 +52,4 @@ The contact rate limiter is in-memory, so on Vercel it applies per function inst
 
 - Colours: Midnight Navy `#0B1528`, Quantum Cyan `#06C7D9`, White, Soft Gray `#F4F6F9`, Dark Slate `#334155`. Cyan is used for text only on navy. On light backgrounds the accessible `cyan-ink` (`#0B7A86`) is used instead.
 - Fonts: Sora (display), Inter (body) and JetBrains Mono (labels), all self-hosted.
-- Logo: the Spark Orbit mark in `src/components/brand/logo.tsx` (favicon: `src/app/icon.svg`, `public/icon.svg`): a gold Q ring with a smaller X and a teal spark orbiting the Q. On the visit where the intro plays, the hero mark gets `.first-run`: the spark laps the Q once, touches the X and both right-hand X ends glow once.
-- Signal teal `#6FE3D2` (`--color-signal`, alias `--signal`) is the single cool accent and only means "the AI is live": the spark, signals on links, data-flow lines.
+- Logo: the QX monogram in `src/components/brand/logo.tsx` (favicon: `src/app/icon.svg`, `public/icon.svg`). The Q's tail forms one stroke of the X, and the crossing stroke is Quantum Cyan.
