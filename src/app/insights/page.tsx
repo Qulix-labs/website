@@ -28,8 +28,8 @@ export default function InsightsPage() {
       />
       <Section tone="light" aria-label="Articles">
         {sorted.length === 0 ? (
-          <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-navy/15 p-10 text-center">
-            <h2 className="text-2xl font-semibold">First articles coming soon</h2>
+          <div className="mx-auto max-w-xl rounded-none border border-dashed border-white/15 p-10 text-center">
+            <h2 className="text-2xl font-normal">First articles coming soon</h2>
             <p className="mt-3 leading-relaxed">
               We&apos;re preparing our first pieces on AI readiness, workflow automation and production AI engineering.
             </p>
@@ -47,7 +47,7 @@ export default function InsightsPage() {
                     <p className="eyebrow mt-2 text-cyan-ink">{a.topic}</p>
                   </div>
                   <div className="md:col-span-9">
-                    <h2 className="text-2xl font-semibold group-hover:text-cyan-ink">{a.title}</h2>
+                    <h2 className="text-2xl font-normal group-hover:text-cyan-ink">{a.title}</h2>
                     <p className="mt-2 leading-relaxed">{a.summary}</p>
                   </div>
                 </Link>

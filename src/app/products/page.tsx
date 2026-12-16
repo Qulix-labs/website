@@ -34,13 +34,13 @@ export default function ProductsPage() {
               <li key={p.slug}>
                 <Link
                   href={`/products/${p.slug}`}
-                  className="flex h-full flex-col rounded-2xl border border-line p-7 transition-colors hover:border-cyan-ink/50"
+                  className="flex h-full flex-col rounded-none border border-line p-7 transition-colors hover:border-cyan-ink/50"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="eyebrow text-cyan-ink">{p.category}</span>
                     <StatusBadge label={productStatusLabel[p.status]} tone={p.status === "available" ? "available" : "neutral"} />
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold">{p.name}</h3>
+                  <h3 className="mt-6 text-xl font-normal">{p.name}</h3>
                   <p className="mt-2 leading-relaxed">{p.summary}</p>
                 </Link>
               </li>
@@ -58,9 +58,9 @@ export default function ProductsPage() {
         />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {productFocusAreas.map((area) => (
-            <li key={area.title} className="reveal flex flex-col rounded-2xl border border-dashed border-navy/15 p-7">
+            <li key={area.title} className="reveal flex flex-col rounded-none border border-dashed border-white/15 p-7">
               <StatusBadge label="Exploring" />
-              <h3 className="mt-6 text-lg font-semibold">{area.title}</h3>
+              <h3 className="mt-6 text-lg font-normal">{area.title}</h3>
               <p className="mt-2 leading-relaxed">{area.body}</p>
             </li>
           ))}

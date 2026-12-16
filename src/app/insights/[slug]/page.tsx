@@ -40,11 +40,11 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
           </p>
         }
       />
-      <article className="bg-white py-20">
+      <article className="bg-surface py-20">
         <Container className="max-w-3xl">
           {a.body.map((block, i) =>
             block.type === "h2" ? (
-              <h2 key={i} className="mt-12 mb-4 text-2xl font-semibold">
+              <h2 key={i} className="mt-12 mb-4 text-2xl font-normal">
                 {block.text}
               </h2>
             ) : (

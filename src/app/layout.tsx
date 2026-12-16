@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { inter, jetbrains, sora } from "./fonts";
+import { crimson, jetbrains, publicSans, spaceGrotesk } from "./fonts";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Analytics } from "@/components/layout/analytics";
+import { Intro } from "@/components/layout/intro";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import { isProductionSite } from "@/lib/deployment";
@@ -18,13 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1528",
+  themeColor: "#080808",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${crimson.variable} ${publicSans.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <Intro />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

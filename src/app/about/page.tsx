@@ -30,7 +30,7 @@ export default function AboutPage() {
             <p className="eyebrow text-cyan-ink">Mission</p>
           </div>
           <div className="lg:col-span-8">
-            <h2 id="mission" className="text-headline font-semibold">
+            <h2 id="mission" className="text-headline font-normal">
               {site.mission}
             </h2>
             <p className="mt-8 text-lg leading-relaxed">{site.missionDetail}</p>
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <p className="eyebrow text-cyan">Vision</p>
           </div>
           <div className="lg:col-span-8">
-            <h2 id="vision" className="text-headline font-semibold text-white">
+            <h2 id="vision" className="text-headline font-normal text-white">
               {site.vision}
             </h2>
           </div>

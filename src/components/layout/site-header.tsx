@@ -24,14 +24,16 @@ export function SiteHeader() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-navy">
+    <header className="reveal-up sticky top-0 z-50 border-b border-white/5">
+      {/* Blur lives on its own layer: backdrop-filter on the header would trap the fixed mobile menu. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/70 backdrop-blur-[20px]" />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-cyan focus:px-4 focus:py-2 focus:text-navy"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-black"
       >
         Skip to content
       </a>
-      <Container className="flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="flex h-[4.5rem] w-full items-center justify-between gap-6 px-6 sm:px-12">
         <Logo tone="light" />
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -44,7 +46,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
+                  className={`px-4 py-2 text-[10px] font-semibold tracking-[0.25em] uppercase transition-colors ${
                     isActive(item.href) ? "text-white" : "text-muted-dark hover:text-white"
                   }`}
                 >
@@ -58,13 +60,13 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden min-h-10 items-center rounded-full bg-cyan px-5 text-sm font-medium text-navy transition-colors hover:bg-white sm:inline-flex"
+            className="hidden border-b border-white/40 pb-1 text-[10px] font-semibold tracking-[0.25em] text-white uppercase hover:border-gold hover:text-gold sm:inline-block"
           >
             Contact
           </Link>
           <MobileMenuButton open={mobileOpen} onToggle={() => setMobileOpen((o) => !o)} />
         </div>
-      </Container>
+      </div>
 
       {mobileOpen && <MobileMenu isActive={isActive} />}
     </header>
@@ -139,7 +141,7 @@ function ServicesMenu({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors ${
+        className={`inline-flex items-center gap-2 px-4 py-2 text-[10px] font-semibold tracking-[0.25em] uppercase transition-colors ${
           active || open ? "text-white" : "text-muted-dark hover:text-white"
         }`}
       >
@@ -156,13 +158,13 @@ function ServicesMenu({
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-white/[0.08] bg-navy shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
+        className="absolute inset-x-0 top-full border-b border-white/5 bg-navy shadow-[0_24px_48px_-24px_rgba(0,0,0,0.8)]"
       >
         <Container className="grid grid-cols-12 gap-10 py-10">
           <div className="col-span-4 flex flex-col justify-between border-r border-white/[0.08] pr-10">
             <div>
               <Monogram className="h-9 w-9" />
-              <p className="mt-6 font-display text-2xl font-semibold tracking-tight text-white">{site.tagline}</p>
+              <p className="serif-italic mt-6 text-3xl text-white">{site.tagline}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-dark">
                 Six connected capabilities across the full AI lifecycle, from first assessment to continuous optimization.
               </p>
@@ -184,10 +186,10 @@ function ServicesMenu({
               <li key={c.slug}>
                 <Link
                   href={capabilityHref(c.slug)}
-                  className="group block rounded-xl p-4 transition-colors hover:bg-white/[0.04] focus-visible:bg-white/[0.04]"
+                  className="group block rounded-none p-4 transition-colors hover:bg-white/[0.04] focus-visible:bg-white/[0.04]"
                 >
                   <span className="font-mono text-xs text-cyan">{c.number}</span>
-                  <span className="mt-2 block font-display text-[1.05rem] font-semibold text-white">{c.shortTitle}</span>
+                  <span className="mt-2 block font-display text-[1.05rem] font-normal text-white">{c.shortTitle}</span>
                   <span className="mt-1 block text-sm text-muted-dark">{c.navBlurb}</span>
                 </Link>
               </li>
@@ -206,7 +208,7 @@ function MobileMenuButton({ open, onToggle }: { open: boolean; onToggle: () => v
       onClick={onToggle}
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white lg:hidden"
+      className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-white lg:hidden"
     >
       <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
       <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
@@ -286,7 +288,7 @@ function MobileMenu({ isActive }: { isActive: (href: string) => boolean }) {
         </ul>
         <Link
           href="/contact"
-          className="mt-8 flex min-h-12 items-center justify-center rounded-full bg-cyan font-medium text-navy"
+          className="btn-gold mt-8 flex min-h-12 items-center justify-center"
         >
           Discuss Your AI Project
         </Link>

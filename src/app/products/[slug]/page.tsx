@@ -71,9 +71,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <SectionHeading id="pricing" eyebrow="Pricing" title="Plans" />
           <ul className="mt-14 grid gap-5 md:grid-cols-3">
             {p.pricing.map((plan) => (
-              <li key={plan.plan} className="rounded-2xl border border-line bg-white p-7">
-                <h3 className="text-lg font-semibold">{plan.plan}</h3>
-                <p className="mt-3 font-display text-3xl font-semibold text-navy">{plan.price}</p>
+              <li key={plan.plan} className="rounded-none border border-line bg-surface p-7">
+                <h3 className="text-lg font-normal">{plan.plan}</h3>
+                <p className="mt-3 font-display text-3xl font-normal text-white">{plan.price}</p>
                 <p className="mt-3 text-sm leading-relaxed">{plan.description}</p>
               </li>
             ))}

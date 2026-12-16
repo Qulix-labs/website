@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qulixlabs — Engineering Intelligence. Automating the Future.</title>
+<meta name="claude:search" content="Cinematic landing page for Qulixlabs, an AI engineering company. It opens with a short gold particle animation that assembles into a QX monogram, then shows a dark hero with a living neural-network field and Netflix-style rows of cards for the six AI services, technology areas, industries and product focus areas, plus an animated AI lifecycle. Black and gold, editorial typography.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Qulixlabs: AI auditing, intelligent workflow automation, custom AI products and enterprise modernization.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Decide before first paint: play the intro once per session, otherwise go straight to the page. */
+(function () {
+  var d = document.documentElement, seen = false;
+  try { seen = !!sessionStorage.getItem('qulix-intro-seen'); } catch (e) {}
+  d.classList.add(seen ? 'intro-skip' : 'intro-on');
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chat.css">
+<noscript><style>.intro{display:none!important}.intro-on .hero-qx,.intro-on .rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- The QX monogram, defined once. Q: a ring whose tail runs on to become one stroke of the X.
+     The second stroke of the X passes beneath it, with a gap of black negative space at the crossing. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="qxg" gradientUnits="userSpaceOnUse" x1="14" y1="16" x2="106" y2="108">
+      <stop offset="0" stop-color="#E3C887"/>
+      <stop offset="0.55" stop-color="#C9A55C"/>
+      <stop offset="1" stop-color="#A98A45"/>
+    </linearGradient>
+    <linearGradient id="sparkTrail" gradientUnits="userSpaceOnUse" x1="38" y1="16" x2="74" y2="46"><stop offset="0" stop-color="#6FE3D2" stop-opacity="0"/><stop offset="1" stop-color="#C9FFF6"/></linearGradient>
+    <symbol id="qx" viewBox="4 6 112 112">
+      <g fill="none" stroke-linecap="square">
+        <circle cx="44" cy="46" r="30" stroke="url(#qxg)" style="stroke-width:var(--qx-sw,3.2)"/>
+        <path d="M99 63L61 101" stroke="url(#qxg)" style="stroke-width:var(--qx-sw,3.2)"/>
+        <path d="M61 63L99 101" stroke="var(--halo,#050505)" style="stroke-width:calc(var(--qx-sw,3.2) * 3)"/>
+        <path d="M61 63L99 101" stroke="url(#qxg)" style="stroke-width:var(--qx-sw,3.2)"/>
+      </g>
+      <g fill="url(#qxg)"><path class=""  d="M99 56Q99.84 62.16 106 63Q99.84 63.84 99 70Q98.16 63.84 92 63Q98.16 62.16 99 56Z"/><path class=""  d="M99 94Q99.84 100.16 106 101Q99.84 101.84 99 108Q98.16 101.84 92 101Q98.16 100.16 99 94Z"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Opening animation -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Qulixlabs introduction">
+  <canvas id="introCanvas" aria-hidden="true"></canvas>
+  <svg class="intro-qx" id="introQx" viewBox="4 6 112 112" aria-hidden="true" focusable="false">
+    <g fill="none" stroke-linecap="square" style="--sw:3.2">
+      <circle class="d d1" cx="44" cy="46" r="30" stroke="url(#qxg)" stroke-width="3.2" pathLength="1"/>
+      <path class="d d2" d="M99 63L61 101" stroke="url(#qxg)" stroke-width="3.2" pathLength="1"/>
+      <path class="d d3" d="M61 63L99 101" stroke="#050505" stroke-width="9.6" pathLength="1"/>
+      <path class="d d3" d="M61 63L99 101" stroke="url(#qxg)" stroke-width="3.2" pathLength="1"/>
+    </g>
+    <g class="iq-core" fill="url(#qxg)"><path class=""  d="M99 56Q99.84 62.16 106 63Q99.84 63.84 99 70Q98.16 63.84 92 63Q98.16 62.16 99 56Z"/><path class=""  d="M99 94Q99.84 100.16 106 101Q99.84 101.84 99 108Q98.16 101.84 92 101Q98.16 100.16 99 94Z"/></g>
+  </svg>
+  <button type="button" class="intro-skip-btn" id="skipIntro">Skip intro</button>
+</div>
+
+<div id="site">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Qulixlabs, back to top">
+      <svg class="qx qx-sm" aria-hidden="true" focusable="false"><use href="#qx"/></svg>
+      <span class="brand-name">Qulixlabs</span>
+    </a>
+    <nav aria-label="Primary">
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <canvas class="hero-bg" id="heroBg" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-qx" id="heroQx">
+          <span class="ripple" aria-hidden="true"></span><span class="ripple r2" aria-hidden="true"></span>
+          <svg class="qx qx-lg hero-spark" viewBox="4 6 112 112" role="img" aria-label="Qulixlabs QX monogram">
+            <g fill="none" stroke-linecap="round">
+              <circle cx="44" cy="46" r="30" stroke="url(#qxg)" stroke-width="3.2"/>
+              <path d="M99 63L61 101M61 63L99 101" stroke="url(#qxg)" stroke-width="3.2"/>
+            </g>
+            <g class="xfx" aria-hidden="true">
+              <path class="xline xl0" pathLength="1" d="M65.2 67.2L80 82"/>
+              <path class="xline xl" pathLength="1" d="M80 82L99 63"/>
+              <path class="xline xl" pathLength="1" d="M80 82L61 63"/>
+              <path class="xline xl" pathLength="1" d="M80 82L61 101"/>
+              <path class="xline xl" pathLength="1" d="M80 82L99 101"/>
+              <path class="xhead xh0" d="M0 -7Q0.84 -0.84 7 0Q0.84 0.84 0 7Q-0.84 0.84 -7 0Q-0.84 -0.84 0 -7Z"/>
+              <path class="xhead xh" style="--ex:99px;--ey:63px" d="M0 -4.5Q0.54 -0.54 4.5 0Q0.54 0.54 0 4.5Q-0.54 0.54 -4.5 0Q-0.54 -0.54 0 -4.5Z"/>
+              <path class="xhead xh" style="--ex:99px;--ey:101px" d="M0 -4.5Q0.54 -0.54 4.5 0Q0.54 0.54 0 4.5Q-0.54 0.54 -4.5 0Q-0.54 -0.54 0 -4.5Z"/>
+            </g>
+            <g class="sp">
+              <path class="trail" d="M38.8 16.5A30 30 0 0 1 74 46" fill="none" stroke="url(#sparkTrail)" stroke-width="4.5" stroke-linecap="round"/>
+              <path class="star" fill="#9AF3E4" d="M74 36Q75.20 44.80 84 46Q75.20 47.20 74 56Q72.80 47.20 64 46Q72.80 44.80 74 36Z"/>
+            </g>
+          </svg>
+        </div>
+        <p class="eyebrow rv" style="--i:1">Beyond Intelligence. Into Autonomy.</p>
+        <h1 id="heroTitle" class="hero-title rv" style="--i:2">Engineering Intelligence.<br><em>Automating the Future.</em></h1>
+        <p class="hero-copy rv" style="--i:3">AI auditing, intelligent workflow automation, custom AI products and enterprise modernization, engineered end to end.</p>
+        <div class="hero-actions rv" style="--i:4">
+          <a class="btn btn-primary" href="#services">Explore Our Capabilities</a>
+          <a class="btn btn-ghost" href="#contact">Start with an AI Audit</a>
+        </div>
+      </div>
+      <a class="scroll-cue rv" style="--i:6" href="#services" aria-label="Scroll to collections"><span></span></a>
+    </section>
+
+    <div id="explore" class="explore">
+      <div class="explore-head">
+        <p class="eyebrow">What we do</p>
+        <p class="explore-note">We audit. We engineer. We automate. We innovate. Browse the services, the technology behind them and where they apply.</p>
+      </div>
+      <div id="collections"></div>
+    </div>
+
+    <section class="approach" id="approach" aria-labelledby="approachTitle">
+      <div class="approach-inner">
+        <p class="eyebrow">Our approach</p>
+        <h2 id="approachTitle" class="section-title">From AI potential<br><em>to business impact.</em></h2>
+        <p class="approach-lead">Each engagement follows a clear lifecycle, so decisions rest on evidence and every phase delivers something you can use.</p>
+        <ol class="steps" id="steps"></ol>
+        <div class="approach-cta">
+          <a class="btn btn-primary" href="#contact">Start with an AI Audit</a>
+          <p>Most organizations don't yet know which processes are worth automating. An assessment answers that first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="about-inner">
+        <p class="eyebrow">About</p>
+        <h2 id="aboutTitle" class="section-title">Practical AI, <em>engineered with care.</em></h2>
+        <div class="about-grid">
+          <p class="lead" id="aboutLead"></p>
+          <ul class="pillars" id="pillars" aria-label="Principles"></ul>
+        </div>
+        <h3 class="built-for">Built for</h3>
+        <ul class="audiences" id="audiences"></ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-inner">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contactTitle" class="section-title">Start a <em>conversation.</em></h2>
+        <dl class="contact-list" id="contactList"></dl>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="qx qx-sm" aria-hidden="true" focusable="false"><use href="#qx"/></svg>
+        <div>
+          <p class="brand-name">Qulixlabs</p>
+          <p class="footer-tag" id="footerTag"></p>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="footer-contact" id="footerContact"></p>
+    </div>
+    <p class="footer-legal">© <span id="year"></span> Qulixlabs. We audit. We engineer. We automate. We innovate.</p>
+  </footer>
+</div>
+
+<!-- Detail panel -->
+<dialog class="panel" id="panel" aria-labelledby="panelTitle">
+  <div class="panel-body">
+    <button type="button" class="panel-close" id="panelClose" aria-label="Close detail panel">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+    </button>
+    <div class="panel-visual" id="panelVisual" aria-hidden="true"></div>
+    <div class="panel-text">
+      <p class="eyebrow" id="panelKicker"></p>
+      <h2 id="panelTitle"></h2>
+      <p class="panel-banner" id="panelBanner" hidden></p>
+      <div id="panelCopy"></div>
+      <div id="panelLists"></div>
+      <a class="btn btn-primary panel-cta" id="panelCta" href="#contact">Start a conversation</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

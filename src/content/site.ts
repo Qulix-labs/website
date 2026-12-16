@@ -6,7 +6,8 @@ export const site = {
   coreMessage: ["We Audit.", "We Engineer.", "We Automate.", "We Innovate."],
   description:
     "Qulixlabs is an AI engineering and innovation company. We audit AI readiness, automate workflows, build custom AI products, modernize enterprise systems and apply emerging technology for organizations of every size.",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "arun@qulixlabs.com",
+  location: "Sacramento, United States",
   mission:
     "To empower businesses, startups, and organizations of every size to harness artificial intelligence through intelligent automation, AI auditing, custom product engineering, enterprise modernization, and access to emerging technologies.",
   missionDetail:

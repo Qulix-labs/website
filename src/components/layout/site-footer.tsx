@@ -20,7 +20,7 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 font-display text-xl font-semibold tracking-tight text-white">{site.tagline}</p>
+            <p className="mt-6 serif-italic text-2xl text-white">{site.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed">{site.coreMessage.join(" ")}</p>
           </div>
           <nav aria-label="Services" className="md:col-span-4">
@@ -52,11 +52,14 @@ export function SiteFooter() {
           <p>
             © <CopyrightYear /> {site.legalName}. All rights reserved.
           </p>
-          {site.contactEmail && (
-            <a href={`mailto:${site.contactEmail}`} className="hover:text-white">
-              {site.contactEmail}
-            </a>
-          )}
+          <p className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <span>{site.location}</span>
+            {site.contactEmail && (
+              <a href={`mailto:${site.contactEmail}`} className="hover:text-white">
+                {site.contactEmail}
+              </a>
+            )}
+          </p>
         </div>
       </Container>
     </footer>
