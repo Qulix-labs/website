@@ -143,7 +143,7 @@ export function Intro() {
   );
 }
 
-/** The QX mark: frame, Q ring, Q tail and the crossing stroke draw in sequence, then glow. */
+/** The QX mark: frame, Q ring, Q tail and the gold crossing stroke draw in sequence, then glow. */
 function Mark() {
   return (
     <div className="qx-mark absolute top-1/2 left-1/2 flex h-[calc(var(--s)*0.2)] w-[calc(var(--s)*0.2)] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
@@ -162,18 +162,10 @@ function Mark() {
           className="qx-draw"
           style={{ "--d": "0s", "--t": "1.6s" } as React.CSSProperties}
         />
-        <defs>
-          <linearGradient id="qx-intro-gold" gradientUnits="userSpaceOnUse" x1="14" y1="16" x2="106" y2="108">
-            <stop offset="0" stopColor="#E3C887" />
-            <stop offset="0.55" stopColor="#C9A55C" />
-            <stop offset="1" stopColor="#A98A45" />
-          </linearGradient>
-        </defs>
-        {/* Spark Orbit geometry (see components/brand/logo.tsx), fitted inside the diamond frame. */}
-        <g transform="translate(12.2 10.9) scale(0.63)" fill="none" stroke="url(#qx-intro-gold)" strokeWidth="6" strokeLinecap="round">
-          <circle cx="44" cy="46" r="30" pathLength={1} className="qx-draw" style={{ "--d": "0.5s", "--t": "1.3s" } as React.CSSProperties} />
-          <path d="M61 63L99 101" pathLength={1} className="qx-draw" style={{ "--d": "1.2s", "--t": "0.7s" } as React.CSSProperties} />
-          <path d="M99 63L61 101" pathLength={1} className="qx-draw" style={{ "--d": "1.5s", "--t": "0.7s" } as React.CSSProperties} />
+        <g transform="translate(22 24) scale(1.45)" fill="none" strokeWidth="3" strokeLinecap="square">
+          <circle cx="15" cy="16" r="10.5" stroke="#fff" pathLength={1} className="qx-draw" style={{ "--d": "0.5s", "--t": "1.3s" } as React.CSSProperties} />
+          <path d="M19.5 20.5 L35 36" stroke="#fff" pathLength={1} className="qx-draw" style={{ "--d": "1.2s", "--t": "0.7s" } as React.CSSProperties} />
+          <path d="M35 21 L20.5 35.5" stroke="#c5a059" pathLength={1} className="qx-draw" style={{ "--d": "1.5s", "--t": "0.7s" } as React.CSSProperties} />
         </g>
       </svg>
     </div>

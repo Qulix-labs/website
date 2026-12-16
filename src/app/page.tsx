@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { HeroMark } from "@/components/brand/hero-mark";
-import { SparkOrbitMark } from "@/components/brand/logo";
 import { TubeBackground } from "@/components/sections/tube-background";
 import {
   CapabilityCard,
@@ -32,9 +30,6 @@ export default function HomePage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#080808_100%)]" />
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-20 text-center sm:px-12">
-          <HeroMark className="reveal-up mb-8">
-            <SparkOrbitMark size="lg" label="Qulixlabs QX monogram" className="h-[clamp(88px,16vmin,152px)] w-[clamp(88px,16vmin,152px)]" />
-          </HeroMark>
           <p className="eyebrow reveal-up text-gold" style={{ "--d": "0.15s" } as CSSProperties}>
             {site.tagline}
           </p>
