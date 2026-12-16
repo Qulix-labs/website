@@ -50,6 +50,21 @@
   --default-transition-duration: 0.5s;
 }
 
+/*
+ * Signal teal: the single cool accent. It only means "the AI is live" — the orbiting spark in the logo,
+ * signals on links and data-flow lines. Never use it for decoration, body text or large fills.
+ * `static` keeps these emitted even when no utility class uses them, because the logo reads them via var().
+ */
+@theme static {
+  --color-signal: #6fe3d2;
+  --color-signal-soft: #c9fff6;
+}
+
+:root {
+  --signal: var(--color-signal);
+  --signal-soft: var(--color-signal-soft);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -430,5 +445,136 @@ a.qx-chip-accent:focus-visible {
   to {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+/* ───────────────────────── Spark Orbit mark ─────────────────────────
+ * See components/brand/logo.tsx. Every visit: the teal spark circles the Q.
+ * First visit only (`.first-run` on an ancestor, added by HeroMark as the intro hands over): the spark laps the
+ * ring once, touches the X where the Q's tail crosses it, and a pulse runs down the X so both right-hand ends
+ * glow a single time, then it settles into the normal orbit.
+ */
+.spark-orbit {
+  filter: drop-shadow(0 0 10px rgba(201, 165, 92, 0.22));
+}
+.spark-orbit .so-end {
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.spark-orbit .so-spark {
+  transform-origin: 44px 46px;
+  transform: rotate(-90deg);
+}
+.spark-orbit .so-star {
+  fill: #9af3e4;
+  filter: drop-shadow(0 0 5px var(--color-signal));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.spark-orbit .so-pulse {
+  fill: none;
+  stroke: var(--color-signal-soft);
+  stroke-width: 2.4;
+  stroke-dasharray: 0.16 1.4;
+  stroke-dashoffset: 0.16;
+  filter: drop-shadow(0 0 5px var(--color-signal));
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spark-orbit .so-spark {
+    animation: so-orbit 8s linear infinite;
+  }
+  .spark-orbit .so-star {
+    animation: so-twinkle 2.4s ease-in-out infinite;
+  }
+  .first-run .spark-orbit .so-pulse {
+    display: inline;
+  }
+  .first-run .spark-orbit .so-spark {
+    animation:
+      so-lap 3.4s cubic-bezier(0.25, 0.4, 0.35, 1) both,
+      so-orbit-45 8s linear 3.4s infinite;
+  }
+  .first-run .spark-orbit .so-pa {
+    animation: so-pulse-run 0.7s linear 3.4s both;
+  }
+  .first-run .spark-orbit .so-pb {
+    animation: so-pulse-run 0.39s linear 3.71s both;
+  }
+  .first-run .spark-orbit .so-end {
+    animation: so-end-flash 1.9s ease-out 4.1s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark-orbit .so-end {
+    opacity: 0.85;
+  }
+}
+
+@keyframes so-orbit {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+/* After the first lap the spark rests at 45° (on the X), so the ongoing orbit continues from there. */
+@keyframes so-orbit-45 {
+  from {
+    transform: rotate(45deg);
+  }
+  to {
+    transform: rotate(405deg);
+  }
+}
+@keyframes so-lap {
+  from {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(405deg);
+    opacity: 1;
+  }
+}
+@keyframes so-pulse-run {
+  from {
+    stroke-dashoffset: 0.16;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes so-end-flash {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+    filter: none;
+  }
+  22% {
+    opacity: 1;
+    transform: scale(2) rotate(45deg);
+    filter: drop-shadow(0 0 7px #9af3e4) drop-shadow(0 0 14px rgba(111, 227, 210, 0.8));
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1) rotate(90deg);
+    filter: none;
+  }
+}
+@keyframes so-twinkle {
+  0%,
+  100% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
   }
 }
