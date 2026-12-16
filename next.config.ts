@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    // The Spark Orbit landing page (static, public/landing) is the homepage.
+    return { beforeFiles: [{ source: "/", destination: "/landing/index.html" }], afterFiles: [], fallback: [] };
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
